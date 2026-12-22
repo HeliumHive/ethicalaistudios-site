@@ -30,7 +30,7 @@ def crumbs(items):
 
 NAV = [("/", "Home"), ("/labelproof/", LP), ("/ai-marketing-team/", "AI marketing team"), ("/ai-personas/", "Personas &amp; twins"), ("/about/", "About"), ("/contact/", "Contact")]
 
-def page(path, title, desc, og, ogalt, body, ld, preload=None, pagetype="WebPage"):
+def page(path, title, desc, og, ogalt, body, ld, preload=None, pagetype="WebPage", noindex=False):
     nav = "".join(f'<a href="{h}"{" class=\"on\" aria-current=\"page\"" if h==path else ""}>{t}</a>' for h,t in NAV)
     graph = [ORG, WEBSITE, {"@type":pagetype,"@id":BASE+path+"#webpage","url":BASE+path,"name":title,"description":desc,"inLanguage":"en-IN","isPartOf":{"@id":BASE+"/#website"},"about":{"@id":BASE+"/#org"},"primaryImageOfPage":{"@type":"ImageObject","url":BASE+og,"width":1200,"height":630},"dateModified":DATE}] + ld
     pre = f'<link rel="preload" as="image" href="{preload}" fetchpriority="high">' if preload else ""
@@ -43,7 +43,7 @@ def page(path, title, desc, og, ogalt, body, ld, preload=None, pagetype="WebPage
 <title>{t}</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{BASE}{path}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="robots" content="{'noindex, nofollow' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
 <meta name="theme-color" content="#0A1F44">
 <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 {pre}
@@ -95,4 +95,5 @@ def write(path, content):
     p.write_text(content, encoding="utf-8")
 
 exec(open(pathlib.Path(__file__).parent / "pages.py").read())
+exec(open(pathlib.Path(__file__).parent / "pages_checks.py").read())
 print("built", sorted(str(p.relative_to(OUT)) for p in OUT.rglob("*.html")))
