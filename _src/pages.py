@@ -481,7 +481,7 @@ plans_body = f"""
       </ul>
       <a class="btn" href="{WA_T3}">Talk about Full department</a><p class="fine">Starts with a scoping call.</p></article>
   </div>
-  <p class="cap-note" style="margin-top:22px;max-width:70ch">All prices are flat. Ethical AI Studios is not registered under GST and does not charge it. Prices rise after the first ten brands; a brand that starts at an introductory price keeps it for six months.</p>
+  <p class="cap-note" style="margin-top:22px;max-width:70ch">All prices are flat. Ethical AI Studios is not registered under GST and does not charge it. Prices rise after the first ten brands; a brand that starts at an introductory price keeps it for six months. <a href="/files/ethical-ai-studios-plan-sheet.pdf">Download this plan sheet as a PDF</a>.</p>
 </div></section>
 
 <section class="tint"><div class="wrap">
