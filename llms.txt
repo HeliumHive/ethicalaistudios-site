@@ -1,0 +1,34 @@
+# Ethical AI Studios
+
+> Ethical AI Studios runs a done-for-you AI sales and marketing team for owner-run Indian brands and MSMEs (daily trade email outreach, AI visibility in ChatGPT, Gemini and Google, website, photography, video, listings), proved every day at Leh Pashmina, where it produces sales. It also runs LabelProof, a service that labels AI-made content for India's IT Rules 2026 and keeps a proof report, and builds labelled AI personas and AI twins. Registered partnership firm in Goa, India. Its rule: if it is AI, say so, and keep the proof.
+
+Key facts:
+- Founder and CEO: Raghav Chaudhry.
+- Registered office: House No 1/302/16, 7th Floor, Patto Area, Panjim 403001, Goa, India. Firm Reg No PNJ-F51-2026.
+- Recognised as a start-up by the Startup and IT Promotion Cell, Government of Goa. Member of the Content Authenticity Initiative.
+- Grievance Officer: Raghav Chaudhry, raghav@ethicalaistudios.com.
+- Contact: WhatsApp +91 9910109130 (https://wa.me/919910109130) or email raghav@ethicalaistudios.com.
+- LabelProof is in final testing; demos are open. Its pricing is being finalised.
+- The AI sales and marketing team has introductory plans for the first ten brands starting at Rs 12,000 a month; prices change after the first ten.
+- Every AI clip and picture on the site is synthetically generated, carries a visible label and, where made through LabelProof, a tracking number.
+
+## Pages
+- [Home](https://ethicalaistudios.com/): LabelProof, the studio and the AI team, with the founder's labelled AI twin.
+- [LabelProof](https://ethicalaistudios.com/labelproof/): upload a picture, video or audio; LabelProof checks for an AI label and spoken line, adds only what is missing plus a tracking number, and gives a proof report. For agencies, AI tools and brands in India.
+- [AI marketing team, proved at Leh Pashmina](https://ethicalaistudios.com/ai-marketing-team/): case study. An AI team directed by Ethical AI Studios and approved by the owner runs trade email outreach across India, the UK and Europe, the US and the Gulf; keeps the brand visible on Google and in ChatGPT, Gemini, Google AI and Claude (SEO, AEO, GEO); builds and updates the website; makes labelled AI model photography and video; keeps listings and reviews; and runs on schedule. Guardrails: AI labels, consent line on forms, product-claim rules, each country's email rules, human approval for money, legal wording and brand.
+- [AI personas and AI twins](https://ethicalaistudios.com/ai-personas/): made-up personas (Ria, Nora) and AI twins of real people made only with signed consent.
+- [About](https://ethicalaistudios.com/about/): the founder and the firm.
+- [Contact](https://ethicalaistudios.com/contact/): WhatsApp, email, registered office, Grievance Officer.
+
+## Terms used on this site
+- AI persona: a made-up character with an AI face and voice.
+- AI twin: an AI copy of a real person's face and voice, made only with that person's signed consent.
+- LabelProof: the service that labels AI content and keeps a record of what was labelled, when, and what was checked.
+- Tracking number: a number given to each labelled item, printed on it, written in the proof report and stored inside the file.
+- AI visibility (GEO): being named by ChatGPT, Gemini, Google AI and Claude when a buyer asks. AEO: being the quoted answer. SEO: being found on Google.
+- AI sales and marketing team: a done-for-you service in which AI does the work of a marketing and sales department and the owner approves.
+
+## What India's IT Rules ask for, as stated on this site
+- Since 20 February 2026, realistic AI-made pictures, video and audio must carry a visible label. Audio needs a spoken disclosure, and an identifier is expected where technically feasible. The duty sits mainly with AI tools and platforms.
+- Source: MeitY, IT (Intermediary Guidelines and Digital Media Ethics Code) Rules 2021 as amended by G.S.R. 120(E) of 10 February 2026.
+- This site is general information, not a legal opinion.
