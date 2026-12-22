@@ -49,6 +49,7 @@ home_body = f"""
     <p class="eyebrow">Proof of work and of sales · Leh Pashmina</p>
     <h2>A pashmina house with no marketing team. An AI team that works every day.</h2>
     <p class="l">Leh Pashmina had no website and no marketing or sales staff when the work began. The AI team now runs its trade email campaigns across India, Europe, the US and the Gulf, keeps the brand visible on Google and in ChatGPT, Gemini and Claude, and builds its website, photography and video. The owner approves. Buyers walk in saying ChatGPT recommended it, and they buy.</p>
+    <blockquote style="margin:0 0 22px;padding:14px 18px;border-left:3px solid var(--sky);color:#fff;font-size:17px;line-height:1.45">&ldquo;Already delivered tangible results for Leh Pashmina, driving both direct B2C sales and qualified B2B inquiries, while keeping our luxury aesthetic completely intact.&rdquo;<br><span style="font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sky)">Archana Chaudhry, Founder, Leh Pashmina</span></blockquote>
     <div class="btns"><a class="btn" href="/ai-marketing-team/">See the full case study</a><a class="btn ghost" href="{WA_WALK}">Walk me through the setup</a></div>
     <div class="strip"><span>Trade outreach, daily</span><span>AI visibility</span><span>Search</span><span>Website</span><span>Labelled AI photography</span><span>Video</span><span>Listings and reviews</span></div>
   </div>
@@ -186,7 +187,7 @@ work_body = f"""
     <h1>Your AI sales and marketing team. <em>You approve, it does the work.</em></h1>
     <p class="sub">Trade buyers found by email every day, your brand named by ChatGPT and Google, your website, photography and video kept fresh, your listings and reviews handled. You approve from your phone. Live every day at Leh Pashmina, a pashmina design house in NCR that had no website and no marketing staff when the work began, and that now sells to buyers this work brings in.</p>
     <div class="btns"><a class="btn" href="{WA_CHECK}">Free check: what ChatGPT says about your brand</a><a class="btn ghost" href="{WA_WALK}">Walk me through the setup</a></div>
-    <div class="client"><span class="pill">Proof of work</span><a href="https://www.lehpashmina.in" rel="noopener" target="_blank">lehpashmina.in</a><span>Every section below describes work that is live today.</span></div>
+    <div class="client"><span class="pill">Proof of work and sales</span><a href="https://www.lehpashmina.in" rel="noopener" target="_blank">lehpashmina.in</a><span>&ldquo;Driving both direct B2C sales and qualified B2B inquiries.&rdquo; Archana Chaudhry, Founder.</span></div>
   </div>
 </section>
 
@@ -299,7 +300,7 @@ work_body = f"""
   <p class="lead">These are the kinds of questions tested for Leh Pashmina, across the assistants buyers use. The answers are checked regularly and the gaps are fixed.</p>
   <ul class="qs"><li>Where can I buy real pashmina in Delhi NCR?</li><li>Which Indian cashmere brands do corporate gifting?</li><li>How do I tell real pashmina from a blend?</li><li>Who makes custom-colour pashmina shawls?</li></ul>
   <div class="engines"><span>ChatGPT</span><span>Gemini</span><span>Google AI</span><span>Claude</span></div></div>
-  <div><div class="quote"><p>Buyers walk into the showroom saying ChatGPT recommended it, and they buy.</p><small>Reported by the owner · Leh Pashmina</small></div>
+  <div><div class="quote"><p>&ldquo;Partnering with Ethical AI Studios to deploy tailored AI workflows and visual campaigns has already delivered tangible results for Leh Pashmina, driving both direct B2C sales and qualified B2B inquiries. Their execution elevated our brand reach while keeping our luxury aesthetic completely intact.&rdquo;</p><small>Archana Chaudhry, Founder, Leh Pashmina</small><small style="margin-top:8px;color:#D9E4F5;text-transform:none;letter-spacing:0">Buyers also walk into the showroom saying ChatGPT recommended it.</small></div>
   <p class="cap-note" style="margin-top:18px">Try it on this page. Each button opens the assistant with a question about this work.</p>{ASK}</div>
 </div></section>
 
@@ -444,6 +445,7 @@ Key facts:
 - Grievance Officer: Raghav Chaudhry, raghav@ethicalaistudios.com.
 - Contact: WhatsApp +91 9910109130 (https://wa.me/919910109130) or email raghav@ethicalaistudios.com.
 - LabelProof is in final testing; demos are open. Its pricing is being finalised.
+- Leh Pashmina's founder, Archana Chaudhry, states the work has delivered direct B2C sales and qualified B2B inquiries while keeping the brand's luxury aesthetic intact.
 - The AI sales and marketing team has introductory plans for the first ten brands starting at Rs 12,000 a month; prices change after the first ten.
 - Every AI clip and picture on the site is synthetically generated, carries a visible label and, where made through LabelProof, a tracking number.
 
