@@ -2,7 +2,7 @@
 """Builds the Ethical AI Studios v2 site into ./site from templates in this file."""
 import json, os, pathlib, re, html
 
-OUT = pathlib.Path(__file__).parent / "site"
+OUT = pathlib.Path(__file__).parent.parent / "public"
 BASE = "https://ethicalaistudios.com"
 WA = "https://wa.me/919910109130?text="
 def wa(t): return WA + html.escape(__import__("urllib.parse").parse.quote(t))

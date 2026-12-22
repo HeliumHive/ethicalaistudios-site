@@ -172,7 +172,7 @@ work_faq = [
  ("Is the AI content labelled?","Yes. Every AI-made visual carries an AI label, and the real photo is shown first."),
  ("Who talks to my buyers?","You do. The AI team opens the conversation and hands every real reply to you."),
  ("Do I have to share my passwords?","No. Google Business Profile and Apple Business Connect let you add us as a manager from your phone, and you can remove us any time. Where a directory has no such option, we send you the text to paste. The onboarding message says exactly what access we hold."),
- ("What does it cost?","Introductory plans for the first ten brands start at Rs 12,000 a month. Ask for the plan sheet on WhatsApp."),
+ ("What does it cost?","Three flat plans: Be found at Rs 12,000 a month, Find buyers at Rs 30,000, Full department at Rs 75,000. Introductory prices for the first ten brands, locked six months. No GST is charged. See the plan sheet at ethicalaistudios.com/plans/."),
  ("Can I see it working?","Yes. Ask for a walkthrough of the Leh Pashmina setup."),
 ]
 work_faq_html = "".join(f'<details{" open" if q.startswith(("How much","What does it cost")) else ""}><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for i,(q,a) in enumerate(work_faq))
@@ -317,7 +317,7 @@ work_body = f"""
 </div></section>
 
 <section class="dark cta"><div class="wrap"><p class="eyebrow">Next</p><h2 style="color:#fff">Do this for my brand.</h2><p>Two lines on WhatsApp are enough. Or start with the free check: we tell you what ChatGPT says about your brand within one working day.</p>
-<div class="btns"><a class="btn" href="{WA_DO}">Do this for my brand</a><a class="btn ghost" href="{WA_CHECK}">Free AI-answer check</a><a class="btn ghost" href="{WA_PLAN}">Send me the plan sheet</a></div>
+<div class="btns"><a class="btn" href="{WA_DO}">Do this for my brand</a><a class="btn ghost" href="{WA_CHECK}">Free AI-answer check</a><a class="btn ghost" href="/plans/">See the plans</a></div>
 <p class="cap-note" style="color:#9CC6EC;margin-top:22px">Introductory plans for the first ten brands start at Rs 12,000 a month. Prices change after the first ten.</p></div></section>
 <div class="wabar" aria-label="Quick actions"><a class="a" href="{WA_CHECK}">Free AI-answer check</a><a class="b" href="{WA_WALK}">Walk me through it</a></div>
 """
@@ -418,17 +418,121 @@ write("/contact/", page("/contact/", "Contact Ethical AI Studios | WhatsApp +91 
   "/og/contact.jpg", "Contact Ethical AI Studios on WhatsApp: +91 9910109130.",
   contact_body, [crumbs([("Home",BASE+"/"),("Contact",BASE+"/contact/")])], pagetype="ContactPage"))
 
+
+# ---------------- Plans ----------------
+WA_T1 = wa("Hello. I want to start the Be found plan (Rs 12,000 a month). Brand: ")
+WA_T2 = wa("Hello. I want to start the Find buyers plan (Rs 30,000 a month). Brand: ")
+WA_T3 = wa("Hello. I want to talk about the Full department plan (Rs 75,000 a month). Brand: ")
+plans_faq = [
+ ("Why are the prices flat, with no GST line?","Ethical AI Studios is below the GST registration threshold and is not registered under GST, so it does not charge GST. The price you see is the price you pay. Invoices say so."),
+ ("How long is the introductory price locked?","Six months from your start date, for the first ten brands. After that, the list price at the time applies, with a month's notice."),
+ ("How do I pay?","After the call, you get a payment request on WhatsApp for the first billing period: UPI or bank transfer against a proforma invoice. Work starts when it clears, and onboarding is done within 48 hours."),
+ ("Do you need my passwords?","No. Google Business Profile, Apple Business Connect, your website and your ad accounts all allow a manager to be added without sharing a password. Email outreach runs from an address on your own domain that you control."),
+ ("Can I stop?","Yes. Plans run by billing period. Tell us before the period ends and nothing renews. Your accounts, files and buyer lists stay yours."),
+ ("What happens in month one?","Access set up, rules agreed (what the AI may and may not say, which claims need you), the first outreach list or listing fixes approved by you, and the first weekly report. Nothing is sent to a buyer without your approval of the campaign."),
+]
+plans_faq_html = "".join(f'<details{" open" if i<2 else ""}><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for i,(q,a) in enumerate(plans_faq))
+plans_faq_ld = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in plans_faq]}
+plans_offer_ld = {"@type":"Service","@id":BASE+"/plans/#offers","name":"AI sales and marketing team plans","provider":{"@id":BASE+"/#org"},"url":BASE+"/plans/","areaServed":{"@type":"Country","name":"India"},
+ "offers":[
+  {"@type":"Offer","name":"Be found","price":"12000","priceCurrency":"INR","url":BASE+"/plans/#t1","description":"Monthly. Billed quarterly in advance. Introductory price for the first ten brands, locked six months.","availability":"https://schema.org/InStock","eligibleRegion":"IN"},
+  {"@type":"Offer","name":"Find buyers","price":"30000","priceCurrency":"INR","url":BASE+"/plans/#t2","description":"Monthly. Billed quarterly in advance. Introductory price for the first ten brands, locked six months.","availability":"https://schema.org/InStock","eligibleRegion":"IN"},
+  {"@type":"Offer","name":"Full department","price":"75000","priceCurrency":"INR","url":BASE+"/plans/#t3","description":"Monthly. Billed monthly, three-month minimum. Introductory price for the first ten brands, locked six months.","availability":"https://schema.org/InStock","eligibleRegion":"IN"}]}
+plans_body = f"""
+<section class="hero dark" style="padding-bottom:56px"><div class="wrap">
+  <p class="eyebrow">Plan sheet · AI sales and marketing team</p>
+  <h1 style="max-width:16ch">Three plans. Flat prices. You approve, it does the work.</h1>
+  <p class="lead" style="color:#D9E4F5">Introductory prices for the first ten brands, locked for six months. Every plan includes a named person you can call, AI labels on every AI-made visual, and your approval before anything reaches a buyer.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="plans">
+    <article class="plan" id="t1"><p class="k">Plan 1</p><h3>Be found</h3><p class="whom">For a brand that has a product and a website or Instagram, and is invisible when buyers ask Google or an AI.</p>
+      <p class="price">Rs 12,000<small>a month</small></p><p class="bill">Billed quarterly in advance · Rs 36,000</p>
+      <ul>
+        <li>Monthly check of what ChatGPT, Gemini and Google AI say about your brand, with the fixes made</li>
+        <li>Google Business Profile and Apple Business Connect kept current; two directories of your choice</li>
+        <li>Review replies drafted for your approval</li>
+        <li>Search basics on your existing website: titles, descriptions, structured data (the hidden labels AI engines read)</li>
+        <li>Small website fixes each month</li>
+        <li>Monthly WhatsApp scorecard</li>
+      </ul>
+      <a class="btn" href="{WA_T1}">Start Be found</a><p class="fine">Pay for the first quarter, work starts within 48 hours.</p></article>
+    <article class="plan pick" id="t2"><span class="tag">Most brands start here</span><p class="k">Plan 2</p><h3>Find buyers</h3><p class="whom">For a brand that wants trade buyers, stockists and corporate orders coming in, not only visibility.</p>
+      <p class="price">Rs 30,000<small>a month</small></p><p class="bill">Billed quarterly in advance · Rs 90,000</p>
+      <ul>
+        <li class="plus">Everything in Be found</li>
+        <li>Trade outreach by email to buyers in India, in weekly runs you approve, from an address on your own domain</li>
+        <li>Enquiries answered with ready messages; buyers who want a call are offered slots within the hour</li>
+        <li>Sales material: line sheet, catalogue and gifting proposal, kept up to date</li>
+        <li>Labelled AI visuals for campaigns and listings, each checked by you against the real product</li>
+        <li>Weekly report and a monthly call</li>
+      </ul>
+      <a class="btn" href="{WA_T2}">Start Find buyers</a><p class="fine">Pay for the first quarter, work starts within 48 hours.</p></article>
+    <article class="plan" id="t3"><p class="k">Plan 3</p><h3>Full department</h3><p class="whom">For a brand ready to sell in several countries and wanting the whole Leh Pashmina setup.</p>
+      <p class="price">Rs 75,000<small>a month</small></p><p class="bill">Billed monthly · three-month minimum</p>
+      <ul>
+        <li class="plus">Everything in Find buyers</li>
+        <li>Outreach in up to four regions: India, the UK and Europe, the US, the Gulf, each on its own schedule and email rules</li>
+        <li>Website built or rebuilt, then kept updated</li>
+        <li>AI model photography and video, labelled; Shorts posted on schedule</li>
+        <li>Partnership, pop-up and event proposals drafted for you</li>
+        <li>Weekly call with the founder</li>
+      </ul>
+      <a class="btn" href="{WA_T3}">Talk about Full department</a><p class="fine">Starts with a scoping call.</p></article>
+  </div>
+  <p class="cap-note" style="margin-top:22px;max-width:70ch">All prices are flat. Ethical AI Studios is not registered under GST and does not charge it. Prices rise after the first ten brands; a brand that starts at an introductory price keeps it for six months.</p>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <p class="eyebrow">How to start</p><h2 class="h2">Four steps. The first one is free.</h2>
+  <div class="steps4">
+    <article><p class="k">Step 1 · Free</p><h3>The AI-answer check</h3><p>Send your brand name on WhatsApp. Within one working day you get a note on what ChatGPT, Gemini and Google AI say when a buyer asks.</p></article>
+    <article><p class="k">Step 2</p><h3>A 20-minute call</h3><p>With Raghav Chaudhry. You see the Leh Pashmina setup running and pick a plan.</p></article>
+    <article><p class="k">Step 3</p><h3>Pay the first period</h3><p>UPI or bank transfer against a proforma invoice, sent on WhatsApp after the call.</p></article>
+    <article><p class="k">Step 4</p><h3>Onboarding in 48 hours</h3><p>Manager access without passwords, rules agreed, first work approved by you.</p></article>
+  </div>
+  <div class="btns" style="margin-top:28px"><a class="btn" href="{WA_CHECK}">Start with the free check</a><a class="btn ghost" href="/ai-marketing-team/">See the Leh Pashmina proof</a></div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Terms, in plain words</p><h2 class="h2">What you agree to, and what we do.</h2>
+  <div class="terms">
+    <article><h3>Billing</h3><p>Be found and Find buyers are billed quarterly in advance. Full department is billed monthly with a three-month minimum. Invoices from Ethical AI Studios, Panjim, Goa.</p></article>
+    <article><h3>Introductory price</h3><p>For the first ten brands, locked for six months from the start date. After that the list price at the time applies, with one month's notice.</p></article>
+    <article><h3>Your approval</h3><p>No campaign, listing change or visual reaches the public without your approval. Money, legal wording and brand claims always come to you.</p></article>
+    <article><h3>Access</h3><p>Manager access on your accounts, never passwords. Outreach runs from an address on your own domain. Everything stays yours if you stop.</p></article>
+    <article><h3>AI labels</h3><p>Every AI-made picture, video or voice carries a visible label and, for audio, a spoken line, as India's IT Rules require. Real photos are shown first.</p></article>
+    <article><h3>Stopping</h3><p>Tell us before a billing period ends and nothing renews. Files, lists and accounts are handed over in order.</p></article>
+  </div>
+</div></section>
+
+<section class="tint"><div class="wrap for">
+  <div><p class="eyebrow">Questions</p><h2 class="h2">Before you pick a plan.</h2></div>
+  <div class="faq">{plans_faq_html}</div>
+</div></section>
+
+<section class="dark cta"><div class="wrap"><p class="eyebrow">Next</p><h2 style="color:#fff">Pick a plan, or start with the free check.</h2><p>Two lines on WhatsApp are enough. A person answers.</p>
+<div class="btns"><a class="btn" href="{WA_CHECK}">Free AI-answer check</a><a class="btn ghost" href="{WA_T2}">Start Find buyers</a><a class="btn ghost" href="{WA_T1}">Start Be found</a></div></div></section>
+<div class="wabar" aria-label="Quick actions"><a class="a" href="{WA_CHECK}">Free AI-answer check</a><a class="b" href="{WA_T2}">Start a plan</a></div>
+"""
+write("/plans/", page("/plans/", "AI Marketing Team Plans and Prices for Indian Brands | Ethical AI Studios",
+  "Three flat-price plans for the AI sales and marketing team: Be found Rs 12,000, Find buyers Rs 30,000, Full department Rs 75,000 a month. Introductory prices for the first ten brands, locked six months. No GST charged.",
+  "/og/work.jpg", "Ethical AI Studios AI marketing team plan sheet",
+  plans_body, [crumbs([("Home",BASE+"/"),("AI marketing team",BASE+"/ai-marketing-team/"),("Plans",BASE+"/plans/")]), plans_offer_ld, plans_faq_ld]))
+
 # ---------------- 404 ----------------
 write("/404.html", page("/404.html", "Page not found | Ethical AI Studios", "That page does not exist.", "/og/home.v2.jpg", "Ethical AI Studios",
   '<section class="notfound"><div class="wrap"><p class="eyebrow">404</p><h1 style="margin-top:14px">That page is not here.</h1><p class="lead" style="margin:16px auto 28px">Try the home page, or message us on WhatsApp.</p><div class="btns" style="justify-content:center"><a class="btn" href="/">Home</a></div></div></section>', []))
 
 # ---------------- robots, sitemap, llms, headers ----------------
-(OUT/"robots.txt").write_text(open(pathlib.Path(__file__).parent/"live/ethicalaistudios.com/robots.txt").read())
+(OUT/"robots.txt").write_text(open(pathlib.Path(__file__).parent/"robots.txt").read())
 (OUT/"sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{BASE}/</loc><lastmod>{DATE}</lastmod></url>
   <url><loc>{BASE}/labelproof/</loc><lastmod>{DATE}</lastmod></url>
   <url><loc>{BASE}/ai-marketing-team/</loc><lastmod>{DATE}</lastmod></url>
+  <url><loc>{BASE}/plans/</loc><lastmod>{DATE}</lastmod></url>
   <url><loc>{BASE}/ai-personas/</loc><lastmod>{DATE}</lastmod></url>
   <url><loc>{BASE}/about/</loc><lastmod>{DATE}</lastmod></url>
   <url><loc>{BASE}/contact/</loc><lastmod>{DATE}</lastmod></url>
@@ -446,7 +550,7 @@ Key facts:
 - Contact: WhatsApp +91 9910109130 (https://wa.me/919910109130) or email raghav@ethicalaistudios.com.
 - LabelProof is in final testing; demos are open. Its pricing is being finalised.
 - Leh Pashmina's founder, Archana Chaudhry, states the work has delivered direct B2C sales and qualified B2B inquiries while keeping the brand's luxury aesthetic intact.
-- The AI sales and marketing team has introductory plans for the first ten brands starting at Rs 12,000 a month; prices change after the first ten.
+- The AI sales and marketing team has three flat plans (plan sheet: {BASE}/plans/): Be found Rs 12,000 a month, Find buyers Rs 30,000 a month, Full department Rs 75,000 a month. Introductory prices for the first ten brands, locked six months. No GST charged. Billing quarterly in advance on the first two, monthly with a three-month minimum on the third.
 - Every AI clip and picture on the site is synthetically generated, carries a visible label and, where made through LabelProof, a tracking number.
 
 ## Pages
